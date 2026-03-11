@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&display=swap');
+
+html,
+body {
+  height: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  background-image: url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1920&q=80");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  animation: fondoCarrusel 32s ease-in-out infinite;
+  min-height: 100vh;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hidden preload layer so all carousel images are cached before transitions */
+body::before {
+  content: url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1920&q=80")
+           url("https://images.unsplash.com/photo-1579113800032-c38bd7635818?auto=format&fit=crop&w=1920&q=80")
+           url("https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1920&q=80")
+           url("https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=1920&q=80");
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  max-width: 795px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.contenedor {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(2px);
+  border: 1px solid #000000;
+  box-shadow: #000000 5px 5px 0px, #000000 5px 5px 8px, #000000 5px 5px 8px;
+  border-radius: 25px;
+  padding: 1.50rem;
+}
+
+.contenedor h2 {
+  background-position: center;
+  margin-top: 0;
+}
+
+.acciones {
+  color: #08ec00;
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.18rem;
+}
+
+.acciones input {
+  color: #000000c2;
+  flex: 1;
+  padding: 0.55rem 0.7rem;
+}
+
+.acciones button,
+li button {
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #f41111;
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+li span:hover {
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: 0.2px;
+  text-decoration: underline;
+}
+
+@keyframes fondoCarrusel {
+  0%,
+  22% {
+    background-image: url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1920&q=80");
+    background-position: center;
+  }
+
+  25%,
+  47% {
+    background-image: url("https://images.unsplash.com/photo-1579113800032-c38bd7635818?auto=format&fit=crop&w=1920&q=80");
+    background-position: center right;
+  }
+
+  50%,
+  72% {
+    background-image: url("https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1920&q=80");
+    background-position: center left;
+  }
+
+  75%,
+  100% {
+    background-image: url("https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=1920&q=80");
+    background-position: center;
+  }
+}
